@@ -132,23 +132,6 @@ export default function TutorChat() {
 
   const removePending = (name) => setPendingFiles(prev => prev.filter(f => f.name !== name));
 
-  // Upload all pending files then send the question
-  const uploadPendingFiles = async () => {
-    if (pendingFiles.length === 0) return;
-    setUploading(true);
-    const fd = new FormData();
-    pendingFiles.forEach(f => fd.append("file", f));
-    try {
-      const res = await uploadFiles(fd);
-      setLoadedFiles(res.data?.fileNames || []);
-      setUploadMsg("✓ " + (res.data?.message || "Files uploaded"));
-      setTimeout(() => setUploadMsg(""), 5000);
-    } catch (e) {
-      setUploadMsg("❌ Upload failed: " + (e.response?.data || e.message));
-    } finally {
-      setUploading(false);
-    }
-  };
 
   // ── Send message ──
   const send = useCallback(async () => {
